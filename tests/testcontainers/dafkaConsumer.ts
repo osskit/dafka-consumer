@@ -13,11 +13,13 @@ export interface ServiceContainer {
 export const dafkaConsumer = async (
     network: StartedNetwork,
     env: Record<string, string>,
-    waitForAssignedPartitions: boolean
+    waitForAssignedPartitions: boolean,
+    files: {source: string; target: string}[] = []
 ): Promise<ServiceContainer> => {
     const container = await new GenericContainer('bazel/src:image')
         .withExposedPorts(3000)
         .withNetwork(network)
+        .withCopyFilesToContainer(files)
         .withEnvironment({...env, COMMIT_INTERVAL_MS: '1'})
         .withWaitStrategy(
             Wait.forLogMessage(
