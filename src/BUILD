@@ -36,6 +36,15 @@ java_library(
     ],
 )
 
+java_test(
+    name = "target_authorization_test",
+    size = "small",
+    srcs = ["test/java/target/TargetAuthorizationTest.java"],
+    main_class = "target.TargetAuthorizationTest",
+    use_testrunner = False,
+    deps = [":lib"],
+)
+
 java_binary(
     name = "main",
     main_class = "Main",
