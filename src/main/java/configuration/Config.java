@@ -52,6 +52,7 @@ public class Config {
     public static int CONNECTION_FAILURE_RETRY_POLICY_MAX_RETRIES;
     public static int CONNECTION_FAILURE_RETRY_POLICY_MAX_DURATION_MS;
     public static long TARGET_TIMEOUT_MS;
+    public static String TARGET_BEARER_TOKEN_FILE;
     public static List<String> BODY_HEADERS_PATHS;
 
     //Authentication
@@ -101,6 +102,7 @@ public class Config {
             TARGET_BASE_URL = getString(dotenv, "TARGET_BASE_URL");
         }
 
+        TARGET_BEARER_TOKEN_FILE = getOptionalString(dotenv, "TARGET_BEARER_TOKEN_FILE", null);
         TOPICS_ROUTES = getStringMap(dotenv, "TOPICS_ROUTES");
 
         TARGET_PROCESS_TYPE = getOptionalString(dotenv, "TARGET_PROCESS_TYPE", "stream");

@@ -17,12 +17,13 @@ public class TargetHealthcheck {
         }
 
         try {
-            final var request = HttpRequest
-                .newBuilder()
-                .version(HttpClient.Version.HTTP_1_1)
-                .GET()
-                .uri(URI.create(Config.TARGET_BASE_URL + Config.TARGET_HEALTHCHECK))
-                .build();
+            final var uri = URI.create(Config.TARGET_BASE_URL + Config.TARGET_HEALTHCHECK);
+            final var builder = HttpRequest.newBuilder(uri).version(HttpClient.Version.HTTP_1_1).GET();
+            final var authorization = TargetAuthorization.bearer(uri);
+            if (authorization != null) {
+                builder.setHeader("Authorization", authorization);
+            }
+            final var request = builder.build();
 
             var targetHealthcheckResponse = client.send(request, HttpResponse.BodyHandlers.ofString());
             if (targetHealthcheckResponse.statusCode() != 200) {

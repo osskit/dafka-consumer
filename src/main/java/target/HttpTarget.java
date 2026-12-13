@@ -28,6 +28,15 @@ public class HttpTarget implements ITarget {
         .readTimeout(httpTimeout)
         .writeTimeout(httpTimeout)
         .connectTimeout(httpTimeout)
+        .followRedirects(Config.TARGET_BEARER_TOKEN_FILE == null)
+        .addInterceptor(chain -> {
+            var request = chain.request();
+            var authorization = TargetAuthorization.bearer(request.url().uri());
+            if (authorization != null) {
+                request = request.newBuilder().header("Authorization", authorization).build();
+            }
+            return chain.proceed(request);
+        })
         .connectionPool(
             new ConnectionPool(
                 Config.CONNECTION_POOL_MAX_IDLE_CONNECTIONS,

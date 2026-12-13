@@ -95,6 +95,7 @@ Container images are configured using parameters passed at runtime.
 | `DEAD_LETTER_TOPIC` | `null` | Dead letter topic name |
 | `MONITORING_SERVER_PORT` | `0` | Consumer monitoring and healthcheck service port | 
 | `TARGET_HEALTHCHECK` | `null` | Target's healthcheck endpoint to verify it's alive | 
+| `TARGET_BEARER_TOKEN_FILE` | `null` | Path to a bearer token read for each HTTPS callback and health check. Overrides record-provided Authorization headers and disables redirects when set. |
 | `USE_SASL_AUTH=false` | `false` | use SASL authentication |
 | `SASL_USERNAME` | `required` if `USE_SASL_AUTH=true` | SASL username to authenticate | 
 | `SASL_PASSWORD` | `required` if `USE_SASL_AUTH=true` | SASL password to authenticate | 
